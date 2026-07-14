@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-// BirthdayHub design tokens
+// Restplace Birthday Calendar design tokens
 // Palette: warm ivory background, deep gold as the celebratory signature,
 // a wine/burgundy accent (stained-glass echo) for contrast and CTAs.
 const config: Config = {

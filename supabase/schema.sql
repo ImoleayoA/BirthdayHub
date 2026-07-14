@@ -1,4 +1,4 @@
--- BirthdayHub schema
+-- Restplace Birthday Calendar schema
 -- Run this in the Supabase SQL editor (Project -> SQL Editor -> New query).
 
 create extension if not exists "uuid-ossp";

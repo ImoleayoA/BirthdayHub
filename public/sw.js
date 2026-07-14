@@ -1,7 +1,7 @@
-// Minimal service worker: caches the app shell so BirthdayHub opens
+// Minimal service worker: caches the app shell so Restplace Birthday Calendar opens
 // instantly (and works offline for previously-viewed birthdays) once
 // installed to a home screen.
-const CACHE_NAME = 'birthdayhub-v1';
+const CACHE_NAME = 'Restplace Birthday Calendar-v1';
 const APP_SHELL = ['/', '/manifest.json'];
 
 self.addEventListener('install', (event) => {

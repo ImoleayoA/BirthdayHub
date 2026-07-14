@@ -1,4 +1,4 @@
-# BirthdayHub 🎂
+# Restplace Birthday Calendar 🎂
 
 A warm, installable Progressive Web App for a church community to celebrate
 member birthdays — today's celebrations, a monthly calendar, search, and an
@@ -33,7 +33,7 @@ admin-only Excel import, all synced live via Supabase.
 
 ```bash
 git clone <this-repo>
-cd birthdayhub
+cd Restplace Birthday Calendar
 npm install
 cp .env.local.example .env.local
 ```
@@ -79,7 +79,7 @@ column order doesn't matter):
 
 - **Name** and **Birthday** are required; **Department** and **Photo URL** are optional.
 - **Birthday** accepts real Excel date cells or text dates like `2026-07-15` — the
-  year doesn't matter for display, BirthdayHub always celebrates the month + day
+  year doesn't matter for display, Restplace Birthday Calendar always celebrates the month + day
   every year (Feb 29 birthdays are celebrated on Feb 28 in non-leap years).
 - Re-importing a file updates existing members by name instead of duplicating them.
 - Every connected screen updates instantly after import — no refresh needed,

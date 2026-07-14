@@ -1,4 +1,4 @@
-// Shared types for BirthdayHub.
+// Shared types for Restplace Birthday Calendar.
 
 export interface Member {
   id: string;

@@ -9,7 +9,7 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2 group">
             <span className="text-xl leading-none" aria-hidden>🎂</span>
             <span className="font-display font-semibold text-lg tracking-tight text-wine-500 group-hover:text-wine-600 transition-colors">
-              BirthdayHub
+              Restplace Birthday Calendar
             </span>
           </Link>
           <Link

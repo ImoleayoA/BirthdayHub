@@ -110,7 +110,7 @@ export default function AdminImportPage() {
     setStatusMessage(null);
 
     // Match on name (case-insensitive) to upsert rather than duplicate existing members.
-    const { error } = await supabase.from('birthdays').upsert(
+    const { error } = await (supabase as any).from('birthdays').upsert(
       rows.map((r) => ({
         name: r.name,
         birthday: r.birthday,

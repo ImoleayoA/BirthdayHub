@@ -114,8 +114,8 @@ export default function AdminImportPage() {
       rows.map((r) => ({
         name: r.name,
         birthday: r.birthday,
-        department: r.department,
-        photo_url: r.photo_url,
+        department: r.department ?? null,
+        photo_url: r.photo_url ?? null,
       })),
       { onConflict: 'name' }
     );

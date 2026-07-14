@@ -62,7 +62,10 @@ export default function AdminImportPage() {
       // cellDates:true so date columns come back as JS Date objects, not serials.
       const workbook = XLSX.read(data, { type: 'binary', cellDates: true });
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const raw: Record<string, unknown>[] = XLSX.utils.sheet_to_json(sheet, { defval: null });
+      const raw: Record<string, unknown>[] = XLSX.utils.sheet_to_json(sheet, { 
+        defval: null, 
+        raw: true,
+      });
 
       const parsed: ParsedRow[] = [];
       const problems: RowIssue[] = [];

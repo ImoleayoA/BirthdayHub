@@ -1,7 +1,7 @@
 {
-  "name": "BirthdayHub",
-  "short_name": "BirthdayHub",
-  "description": "Celebrate every birthday in our church family, together.",
+  "name": "Restplace Birthday Calendar",
+  "short_name": "RCC Birthday Calendar",
+  "description": "Church members birthday calendar",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FBF6EB",

@@ -18,13 +18,13 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Restplace Birthday Data',
+  title: 'Restplace Birthday Calendar',
   description: 'Church members birthday calendar',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'BirthdayHub',
+    title: 'RCC Birthday Calendar',
   },
 };
 

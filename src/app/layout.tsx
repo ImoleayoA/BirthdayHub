@@ -18,8 +18,8 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'BirthdayHub',
-  description: 'Celebrate every birthday in our church family, together.',
+  title: 'Restplace Birthday Data',
+  description: 'Church members birthday calendar',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

@@ -212,38 +212,22 @@ export default function AdminImportPage() {
 function toIsoDate(value: unknown): string | null {
   if (!value) return null;
 
-  if (value instanceof Date && !isNaN(value.getTime())) {
-    const y = value.getFullYear();
-    const m = String(value.getMonth() + 1).padStart(2, '0');
-    const d = String(value.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+  // Excel serial number
+  if (typeof value === 'number') {
+    const excelEpoch = new Date(Date.UTC(1899, 11, 30));
+    const date = new Date(excelEpoch.getTime() + value * 86400000);
+
+    return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
   }
 
+  // Date object
+  if (value instanceof Date && !isNaN(value.getTime())) {
+    return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+  }
+
+  // Text dates
   if (typeof value === 'string') {
     const trimmed = value.trim();
-
-    // Handles Excel dates like "28-Dec" or "28/12/2026"
-    const parts = trimmed.split(/[-/]/);
-
-    if (parts.length === 3) {
-      let day;
-      let month;
-      let year;
-
-      if (parts[0].length === 4) {
-        // YYYY-MM-DD
-        year = parts[0];
-        month = parts[1];
-        day = parts[2];
-      } else {
-        // DD-MM-YYYY
-        day = parts[0];
-        month = parts[1];
-        year = parts[2];
-      }
-
-      return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-    }
 
     const parsed = new Date(trimmed);
 

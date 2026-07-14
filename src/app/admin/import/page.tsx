@@ -210,21 +210,42 @@ function toIsoDate(value: unknown): string | null {
   if (!value) return null;
 
   if (value instanceof Date && !isNaN(value.getTime())) {
-    // xlsx's cellDates:true parses using UTC — read the UTC parts to avoid off-by-one shifts.
-    const y = value.getUTCFullYear();
-    const m = String(value.getUTCMonth() + 1).padStart(2, '0');
-    const d = String(value.getUTCDate()).padStart(2, '0');
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
   }
 
   if (typeof value === 'string') {
     const trimmed = value.trim();
+
+    // Handles Excel dates like "28-Dec" or "28/12/2026"
+    const parts = trimmed.split(/[-/]/);
+
+    if (parts.length === 3) {
+      let day;
+      let month;
+      let year;
+
+      if (parts[0].length === 4) {
+        // YYYY-MM-DD
+        year = parts[0];
+        month = parts[1];
+        day = parts[2];
+      } else {
+        // DD-MM-YYYY
+        day = parts[0];
+        month = parts[1];
+        year = parts[2];
+      }
+
+      return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+    }
+
     const parsed = new Date(trimmed);
+
     if (!isNaN(parsed.getTime())) {
-      const y = parsed.getFullYear();
-      const m = String(parsed.getMonth() + 1).padStart(2, '0');
-      const d = String(parsed.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
     }
   }
 
